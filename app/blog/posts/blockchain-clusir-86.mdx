@@ -1,0 +1,64 @@
+---
+title: 'Blockchain and Resilience: My Talk at CLUSIR 86'
+publishedAt: '2026-12-13'
+summary: 'A recap of my December 11, 2026 talk at CLUSIR 86 on shared ledgers, digital sovereignty, and the Trace-Ops prototype built on Hyperledger Fabric.'
+tags: ['blockchain', 'cybersecurity', 'conference']
+---
+
+After an incident, three organizations need to reconstruct a decision. Each has a copy of the case file, but the records disagree. Who approved what, in which order, and based on what information? I opened my December 11, 2026 talk at **CLUSIR 86** with this scenario to explore how decentralized technologies can support resilience.
+
+<div className="my-8 p-4 bg-zinc-800 rounded-lg">
+  <p className="text-center mb-4">
+    <strong>Conference Slides</strong>
+  </p>
+  <div className="aspect-video">
+    <iframe
+      src="https://www.canva.com/design/DAHaLHGB2V0/mR4G-xc44P7If1oxEsDaZw/view?embed"
+      title="Blockchain and Resilience at CLUSIR 86 — presentation slides in French"
+      loading="lazy"
+      frameBorder="0"
+      allowFullScreen
+      className="w-full h-full rounded-lg"
+    ></iframe>
+  </div>
+  <div className="flex justify-center mt-2">
+    <a
+      href="https://www.canva.com/design/DAHaLHGB2V0/mR4G-xc44P7If1oxEsDaZw/view"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="text-sm text-zinc-400 hover:text-white transition-colors"
+    >
+      Open in Canva
+    </a>
+  </div>
+</div>
+
+## What a Shared Ledger Lets You Verify
+
+In a blockchain, multiple nodes keep a copy of the ledger and follow common rules for accepting new transactions. Each block contains the hash of the previous block, which helps detect changes to the record. A signature lets participants verify which key signed a transaction. The accuracy of the information still depends on the checks performed when it is entered and validated. [NIST Blockchain Technology Overview](https://doi.org/10.6028/NIST.IR.8202)
+
+On a public, permissionless network like Bitcoin, anyone can participate under the protocol's rules. With Hyperledger Fabric, only authorized participants can join the network. The participating organizations still need to decide who can read the data, whose approval a write requires, and who can change those rules. [Hyperledger Fabric documentation](https://hyperledger-fabric.readthedocs.io/en/release-2.5/whatis.html)
+
+## Resilience and Sovereignty in Practice
+
+If a node goes offline, the ledger remains readable as long as another copy is accessible. To keep accepting writes, the components responsible for validation and ordering must also be available. Recovering from a network-wide outage requires usable backups and a tested recovery process.
+
+Three nodes managed by the same provider can share a single dependency. To gauge how much control participants actually have, I suggested asking who hosts the nodes, who holds the keys, and who can change the network rules. Imagine you need to switch providers tomorrow. Who has the access and authority to migrate the network?
+
+## When Is a Blockchain Worth It?
+
+- **Conventional database.** One organization handles writes and participants are comfortable with that arrangement.
+- **Signed log.** One organization handles writes, but participants need to verify the integrity of the record.
+- **Permissioned blockchain.** Multiple organizations need to share responsibility for validating writes and governing the ledger. Compare this option with the others on cost, confidentiality, and operational requirements.
+
+## Trace-Ops, from Alert to Incident Review
+
+I illustrated this choice with **Trace-Ops**, a prototype we built at FoxyHack 2026 in Évreux. The demo starts with a fictional alert and a simulated preliminary analysis. A person makes the decision, and the application sends that decision and its hash to Hyperledger Fabric. The smart contract recalculates the hash and compares it with the one it received before recording the decision. The timeline makes it possible to find the decision again during the incident review. [Trace-Ops source code](https://github.com/tetedub/Trace-Ops)
+
+The prototype runs in a test environment. Before using it in production, we would need to measure how it performs under load, test what happens when a node goes offline, and practice recovering from a network-wide outage. The organizations involved would also need to agree on hosting and key management.
+
+## The Post-Quantum Discussion
+
+After the talk, we discussed the risk a sufficiently powerful quantum computer could pose to RSA and elliptic-curve cryptography. That risk already matters for planning when data needs to stay confidential for years. Encrypted communications can be collected today in the hope of decrypting them later. How long the data needs to remain confidential helps determine what to prioritize in a post-quantum migration. [NIST guidance on transitioning to post-quantum cryptography](https://www.nist.gov/news-events/news/2026/10/nist-report-provides-guidelines-transition-post-quantum-cryptography)
+
+Thanks to CLUSIR 86 for the invitation and the discussion.
