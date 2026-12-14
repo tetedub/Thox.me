@@ -1,0 +1,51 @@
+---
+title: 'Solana Hacker House London'
+publishedAt: '2026-12-13'
+summary: 'My notes and photos from Solana Hacker House London, covering privacy, vault security, AI agents, and how builders share their work.'
+tags: ['solana', 'experience', 'blockchain', 'ai']
+---
+
+At Solana Hacker House London, a talk about private transactions asked what the public should be able to see. A demo of a financial agent raised another question. What should software be allowed to do with a wallet? I attended both at Somerset House during the November 1–12, 2026 event. Looking back through my notes, those questions kept resurfacing in the sessions on vaults, trading systems, and teams of agents. [Hacker House event page](https://luma.com/london-hh-26)
+
+<figure className="mx-auto my-8 max-w-sm">
+  <img src="/blogs/solana-hacker-house-london/hacker-house-poster.webp" alt="Purple Solana Hacker House London sign displaying the November 1–12 event dates" width="768" height="1024" className="h-auto w-full rounded-lg" />
+  <figcaption className="mt-2 text-center text-sm text-neutral-400">Solana Hacker House at Somerset House.</figcaption>
+</figure>
+
+## Privacy and Vault Security
+
+The privacy session made the distinction between **confidentiality** and **anonymity** tangible. In the design presented, the transfer amount and token type were encrypted by default, while the wallet addresses remained visible. A zero-knowledge proof let the on-chain program verify the operation while keeping the underlying data private. Deposits and withdrawals still exposed some amounts, so evaluating privacy meant looking at the full journey into and out of the system.
+
+The vault security talk gave me a similar way to think about vault shares. Depositors rely on the vault's accounting rules to decide what their shares represent. The session covered rounding, the freshness of price feeds, and the authority held by people who approve transactions. In R3's example, deposits and withdrawals settled later, which made one question especially concrete. Which asset valuation applies when the request and its settlement happen at different times?
+
+## Giving Agents Real Responsibilities
+
+The **Hello Minds** session started with one persistent agent and a well-defined job. Before adding a second, the team suggested spelling out what the first agent should remember, which tools it can use, what it can decide on its own, when it needs a human, and how success will be measured. A defined cadence, budget, and stopping condition also give the agent a clear point at which to end a task or ask for help.
+
+**Dottie** made those boundaries visible in a wallet. The demo showed how an agent could prepare a transaction and either ask for confirmation or sign automatically, depending on its configuration. The team described the spending limits as enforced by the backend at the time, with on-chain enforcement in development. Where a limit is enforced matters when someone delegates the power to move funds.
+
+The **AI trading** session brought the same issue back to engineering. The speaker described an agent speeding up transaction submissions without accounting for API rate limits or the SOL needed for fees. The example captured what a performance metric can miss. Submissions can get faster while the system becomes harder to run.
+
+<figure className="my-8">
+  <img src="/blogs/solana-hacker-house-london/hacker-house-talk.webp" alt="Attendees watching a speaker present a slide titled Why open at the London Hacker House" width="1024" height="768" loading="lazy" className="h-auto w-full rounded-lg" />
+  <figcaption className="mt-2 text-center text-sm text-neutral-400">A Hacker House talk on deploying open-weight models.</figcaption>
+</figure>
+
+## Sharing the Work
+
+Amy Street's session on personal branding gave me a practical prompt for writing about technical work. Pick three words that describe the voice you want to have, then use them as a filter before publishing. Her examples made that advice concrete. Open with the problem that made the work interesting, and bring an observation or a different point of view when joining someone else's conversation.
+
+That's the approach I wanted to take with this recap. The details I can use again are the ones I could ask about in a design review tomorrow. What stays visible at the edges? Who can approve the action? What happens when the agent hits its limits?
+
+## Around London
+
+<div className="mx-auto my-8 grid max-w-2xl grid-cols-2 gap-4">
+  <figure>
+    <img src="/blogs/solana-hacker-house-london/somerset-house.webp" alt="Christmas tree with red ornaments in the courtyard at Somerset House" width="768" height="1024" loading="lazy" className="h-auto w-full rounded-lg" />
+    <figcaption className="mt-2 text-center text-sm text-neutral-400">Somerset House courtyard.</figcaption>
+  </figure>
+  <figure>
+    <img src="/blogs/solana-hacker-house-london/piccadilly-circus.webp" alt="Illuminated billboards above Piccadilly Circus at night" width="768" height="1024" loading="lazy" className="h-auto w-full rounded-lg" />
+    <figcaption className="mt-2 text-center text-sm text-neutral-400">Piccadilly Circus after dark.</figcaption>
+  </figure>
+</div>
